@@ -295,17 +295,17 @@ footer .sm{margin:40px auto 0;max-width:1200px;padding-top:22px;border-top:1px s
 <script>
 {
 const P=[
-['Full Face Diamond','Protocolo assinatura. O rosto planejado como um todo, com contorno, volumes, lábios e nariz em uma única estratégia.',0,['r1','r2','r3','r4','r5','r6','r7','r8','r9','r10','r11','r12','r13','r14','r15','r16','r17']],
-['Botox Full Face','Toxina botulínica aplicada de forma estratégica no rosto todo, para suavizar linhas de expressão e deixar o olhar descansado, sem perder a naturalidade.',1,['bx1','bx2','bx3','bx4','bx5','bx6','bx7']],
-['RINOLIPS + M','Nariz, lábios e mento planejados juntos para um perfil equilibrado.',0,['rl1','rl2','rl3']],
-['Lips Volyme','Método de preenchimento labial da Dra. Tauana para quem deseja mais volume: lábios desenhados, contornados e hidratados.',0,['lv1','lv2','lv3','lv4','lv5'],1],
-['Lips Natural','Lábios hidratados e contornados com sutileza, para quem quer um resultado delicado e natural.',0,['ln1','ln2','ln3','ln4','ln5','ln6'],1],
-['Bioestimulador + toxina botulínica','Protocolo personalizado que une firmeza e sustentação à suavização das linhas de expressão.',0,['bio1','bio2']]];
+['Full Face Diamond','O meu protocolo assinatura para quem quer uma transformação completa, sem perder a própria identidade. Contorno, volumes, lábios e nariz planejados juntos, em uma única estratégia, para um rosto harmônico e com cara de você, só que na sua melhor versão.',0,['r1','r2','r3','r4','r5','r6','r7','r8','r9','r10','r11','r12','r13','r14','r15','r16','r17']],
+['Botox Full Face','Chega de parecer cansada ou brava nas fotos. A toxina botulínica é aplicada de forma estratégica no rosto todo, suavizando as linhas de expressão e deixando o olhar leve e descansado, com a naturalidade de quem simplesmente está bem.',1,['bx1','bx2','bx3','bx4','bx5','bx6','bx7']],
+['RINOLIPS + M','Para quem não gosta do próprio perfil. Nariz, lábios e queixo planejados juntos, em uma só sessão, para um perfil equilibrado e elegante, que você vai querer mostrar de lado.',0,['rl1','rl2','rl3']],
+['Lips Volyme','Para quem quer lábios marcantes. O método da Dra. Tauana entrega mais volume com desenho, contorno e hidratação, para uma boca bonita e proporcional ao seu rosto.',0,['lv1','lv2','lv3','lv4','lv5'],1],
+['Lips Natural','Para quem quer lábios mais bonitos sem que ninguém perceba que fez. Hidratação e contorno na medida certa, com um resultado delicado que valoriza a sua boca.',0,['ln1','ln2','ln3','ln4','ln5','ln6'],1],
+['Bioestimulador + toxina botulínica','Para quem sente a pele mais flácida e o rosto cansado. Um protocolo personalizado que estimula o colágeno, devolve firmeza e sustentação e ainda suaviza as linhas de expressão.',0,['bio1','bio2']]];
 const O=[
-['Mapeamento facial','Análise completa da face: proporções, simetria, volumes e qualidade da pele, antes de qualquer indicação.'],
-['Harmonização facial','Equilíbrio entre os traços do rosto, planejado para valorizar a sua beleza natural.'],
-['Rinomodelação','O contorno do nariz refinado sem cirurgia, com resultado imediato e delicado.'],
-['Skinbooster','Hidratação profunda que devolve viço e luminosidade. A confirmar.']];
+['Mapeamento facial','O primeiro passo para o seu rosto ideal. Uma análise completa das proporções, da simetria, dos volumes e da pele, para você sair com um plano feito só para você.'],
+['Harmonização facial','Traços mais equilibrados e um rosto mais harmônico, sempre valorizando a beleza que já é sua.'],
+['Rinomodelação','O nariz que você sempre quis, sem cirurgia. Contorno refinado com resultado imediato e delicado.'],
+['Skinbooster','Pele com viço, luminosidade e aquele efeito glow, com hidratação profunda de dentro para fora.']];
 const W=n=>'https://wa.me/555132075879?text='+encodeURIComponent('Olá! Tenho interesse em '+n+' e gostaria de agendar uma avaliação na TR CLINIQUE.');
 document.getElementById('procs').innerHTML=P.map((p,i)=>`<article class="proc" id="p${i}"><div>${p[2]?'<span class="fav">queridinho da Dra.</span>':''}<h3>${p[0]}</h3><p>${p[1]}</p><div class="meta"><button data-d="-1" data-i="${i}" aria-label="Foto anterior">&#8592;</button><span id="c${i}">1 / ${p[3].length}</span><button data-d="1" data-i="${i}" aria-label="Próxima foto">&#8594;</button></div><a class="btn gold int" href="${W(p[0])}" target="_blank" rel="noopener">Tenho interesse</a></div><div class="track" id="k${i}" tabindex="0" aria-label="Antes e depois, ${p[0]}">${p[3].map(f=>`<figure><img src="res/${f}.jpg" loading="lazy" alt="Antes e depois, ${p[0]}">${p[4]?'<figcaption><span>Resultado</span></figcaption>':'<figcaption><span>Antes</span><span>Depois</span></figcaption>'}</figure>`).join('')}</div></article>`).join('');
 document.getElementById('tList').innerHTML=O.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p><a class="int2" href="${W(t[0])}" target="_blank" rel="noopener">Tenho interesse &#8594;</a></div>`).join('');
