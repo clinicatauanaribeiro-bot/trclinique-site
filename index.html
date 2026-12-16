@@ -128,6 +128,8 @@ nav .btn{min-height:42px;padding:0 22px}
 .others h3{font-size:20px;text-align:center;margin-bottom:30px}
 .others .tl div{background:#fff}
 .others .note,.res>.wrap>.note{margin-top:22px}
+.proc .int{margin-top:24px}
+.tl .int2{display:inline-block;margin-top:16px;color:var(--g);text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--g);padding-bottom:3px}
 @media(max-width:900px){.proc{grid-template-columns:minmax(0,1fr)}}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
@@ -303,8 +305,9 @@ const O=[
 ['Harmonização facial','Equilíbrio entre os traços do rosto, planejado para valorizar a sua beleza natural.'],
 ['Rinomodelação','O contorno do nariz refinado sem cirurgia, com resultado imediato e delicado.'],
 ['Skinbooster','Hidratação profunda que devolve viço e luminosidade. A confirmar.']];
-document.getElementById('procs').innerHTML=P.map((p,i)=>`<article class="proc"><div>${p[2]?'<span class="fav">queridinho da Dra.</span>':''}<h3>${p[0]}</h3><p>${p[1]}</p><div class="meta"><button data-d="-1" data-i="${i}" aria-label="Foto anterior">&#8592;</button><span id="c${i}">1 / ${p[3].length}</span><button data-d="1" data-i="${i}" aria-label="Próxima foto">&#8594;</button></div></div><div class="track" id="k${i}" tabindex="0" aria-label="Antes e depois, ${p[0]}">${p[3].map(f=>`<figure><img src="res/${f}.jpg" loading="lazy" alt="Antes e depois, ${p[0]}">${p[4]?'<figcaption><span>Resultado</span></figcaption>':'<figcaption><span>Antes</span><span>Depois</span></figcaption>'}</figure>`).join('')}</div></article>`).join('');
-document.getElementById('tList').innerHTML=O.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+const W=n=>'https://wa.me/555132075879?text='+encodeURIComponent('Olá! Tenho interesse em '+n+' e gostaria de agendar uma avaliação na TR CLINIQUE.');
+document.getElementById('procs').innerHTML=P.map((p,i)=>`<article class="proc"><div>${p[2]?'<span class="fav">queridinho da Dra.</span>':''}<h3>${p[0]}</h3><p>${p[1]}</p><div class="meta"><button data-d="-1" data-i="${i}" aria-label="Foto anterior">&#8592;</button><span id="c${i}">1 / ${p[3].length}</span><button data-d="1" data-i="${i}" aria-label="Próxima foto">&#8594;</button></div><a class="btn gold int" href="${W(p[0])}" target="_blank" rel="noopener">Tenho interesse</a></div><div class="track" id="k${i}" tabindex="0" aria-label="Antes e depois, ${p[0]}">${p[3].map(f=>`<figure><img src="res/${f}.jpg" loading="lazy" alt="Antes e depois, ${p[0]}">${p[4]?'<figcaption><span>Resultado</span></figcaption>':'<figcaption><span>Antes</span><span>Depois</span></figcaption>'}</figure>`).join('')}</div></article>`).join('');
+document.getElementById('tList').innerHTML=O.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p><a class="int2" href="${W(t[0])}" target="_blank" rel="noopener">Tenho interesse &#8594;</a></div>`).join('');
 P.forEach((p,i)=>{const k=document.getElementById('k'+i),c=document.getElementById('c'+i);
 const st=()=>{const f=k.firstElementChild;return f?f.getBoundingClientRect().width+18:260};
 k.addEventListener('scroll',()=>{c.textContent=Math.min(p[3].length,Math.round(k.scrollLeft/st())+1)+' / '+p[3].length},{passive:true});
