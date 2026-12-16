@@ -130,22 +130,8 @@ nav .btn{min-height:42px;padding:0 22px}
 .others .note,.res>.wrap>.note{margin-top:22px}
 .proc .int{margin-top:24px}
 .tl .int2{display:inline-block;margin-top:16px;color:var(--g);text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--g);padding-bottom:3px}
+@media(min-width:901px){.proc:nth-child(even){grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr)}.proc:nth-child(even)>div:first-child{order:2}}
 @media(max-width:900px){.proc{grid-template-columns:minmax(0,1fr)}}
-/* catalog */
-.cat{background:var(--warm)}
-.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(14px,2vw,24px)}
-.cc{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .4s,transform .4s}
-.cc:hover{border-color:var(--g2);transform:translateY(-3px)}
-.ci{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--line)}
-.ci img{width:100%;height:100%;object-fit:cover}
-.ci .fav{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);padding:4px 10px;font-family:"Allura",cursive;font-size:21px;color:var(--g);line-height:1.1}
-.cb{padding:22px 22px 24px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
-.cb h3{font-size:17px;margin-bottom:8px}
-.cb p{color:var(--soft);font-size:14.5px;line-height:1.7;flex:1}
-.cb .ib{margin-top:8px;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:var(--g);color:#fff;text-decoration:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .3s}.cb .ib:hover{background:var(--ink)}
-@media(max-width:600px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb{padding:14px 12px 16px}.cb h3{font-size:13.5px;letter-spacing:.03em}.cb p{font-size:12.5px;line-height:1.55}.cb .ib{padding:0 10px;font-size:9.5px;letter-spacing:.12em;min-height:36px;width:100%;justify-content:center}.cb .vr{font-size:10px;letter-spacing:.12em}.ci .fav{font-size:16px;left:6px;top:6px;padding:3px 7px}}
-.cb .vr{margin-top:12px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);text-decoration:none}
-.cc.nt{border-top:2px solid var(--g2)}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
 .about .ph img{aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -205,7 +191,7 @@ footer .sm{margin:40px auto 0;max-width:1200px;padding-top:22px;border-top:1px s
 
 <nav>
   <a class="b" href="#inicio"><img src="img/logo.jpg" alt=""><span>TR CLINIQUE</span></a>
-  <div class="l"><a href="#procedimentos">Procedimentos</a><a href="#full-face-diamond">Full Face Diamond</a><a href="#tratamentos">Resultados</a><a href="#sobre">A Dra.</a><a href="#contato">Contato</a></div>
+  <div class="l"><a href="#tratamentos">Procedimentos</a><a href="#full-face-diamond">Full Face Diamond</a><a href="#sobre">A Dra.</a><a href="#contato">Contato</a></div>
   <a class="btn gold" href="https://wa.me/555132075879?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20TR%20CLINIQUE." target="_blank" rel="noopener">Agendar</a>
 </nav>
 
@@ -219,16 +205,18 @@ footer .sm{margin:40px auto 0;max-width:1200px;padding-top:22px;border-top:1px s
     <div class="ln"></div>
     <div class="cta">
       <a class="btn gold" href="https://wa.me/555132075879?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20TR%20CLINIQUE." target="_blank" rel="noopener">Agendar avaliação</a>
-      <a class="btn" href="#procedimentos">Ver procedimentos</a>
+      <a class="btn" href="#tratamentos">Ver procedimentos</a>
     </div>
   </div>
   <div class="p"><div class="fr"><div class="im"><img src="img/dra.jpg" alt="Dra. Tauana Ribeiro"></div><div class="badge"><b>Full Face Diamond</b><span>protocolo assinatura</span></div></div></div>
 </header>
 
-<section class="sec cat" id="procedimentos">
+<section class="sec res" id="tratamentos">
   <div class="wrap">
-    <div class="ttl"><span class="sig">catálogo</span><h2>Procedimentos</h2><div class="orn"><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6Z" fill="currentColor"/></svg></div></div>
-    <div class="cg" id="cat"></div>
+    <div class="ttl"><span class="sig">o que eu faço</span><h2>Procedimentos</h2><div class="orn"><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6Z" fill="currentColor"/></svg></div></div>
+    <div id="procs"></div>
+    <div class="others"><h3>Outros procedimentos</h3><div class="tl" id="tList"></div><p class="note">Fotos de resultados destes tratamentos em breve.</p></div>
+    <p class="note">Pacientes da Dra. Tauana, fotos publicadas com autorização. Os resultados variam de pessoa para pessoa.</p>
   </div>
 </section>
 
@@ -248,15 +236,6 @@ footer .sm{margin:40px auto 0;max-width:1200px;padding-top:22px;border-top:1px s
       <ul><li>Mapeamento facial completo</li><li>Contorno, volumes, lábios e nariz em um só plano</li><li>Resultado sutil, que respeita os seus traços</li></ul>
       <a class="btn gold" href="https://wa.me/555132075879?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Full%20Face%20Diamond." target="_blank" rel="noopener">Quero saber mais</a>
     </div>
-  </div>
-</section>
-
-<section class="sec res" id="tratamentos">
-  <div class="wrap">
-    <div class="ttl"><span class="sig">cuidados</span><h2>Tratamentos e resultados</h2><div class="orn"><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6Z" fill="currentColor"/></svg></div></div>
-    <div id="procs"></div>
-    <div class="others"><h3>Outros cuidados</h3><div class="tl" id="tList"></div><p class="note">Fotos de resultados destes tratamentos em breve.</p></div>
-    <p class="note">Pacientes da Dra. Tauana, fotos publicadas com autorização. Os resultados variam de pessoa para pessoa.</p>
   </div>
 </section>
 
@@ -329,9 +308,6 @@ const O=[
 ['Skinbooster','Hidratação profunda que devolve viço e luminosidade. A confirmar.']];
 const W=n=>'https://wa.me/555132075879?text='+encodeURIComponent('Olá! Tenho interesse em '+n+' e gostaria de agendar uma avaliação na TR CLINIQUE.');
 document.getElementById('procs').innerHTML=P.map((p,i)=>`<article class="proc" id="p${i}"><div>${p[2]?'<span class="fav">queridinho da Dra.</span>':''}<h3>${p[0]}</h3><p>${p[1]}</p><div class="meta"><button data-d="-1" data-i="${i}" aria-label="Foto anterior">&#8592;</button><span id="c${i}">1 / ${p[3].length}</span><button data-d="1" data-i="${i}" aria-label="Próxima foto">&#8594;</button></div><a class="btn gold int" href="${W(p[0])}" target="_blank" rel="noopener">Tenho interesse</a></div><div class="track" id="k${i}" tabindex="0" aria-label="Antes e depois, ${p[0]}">${p[3].map(f=>`<figure><img src="res/${f}.jpg" loading="lazy" alt="Antes e depois, ${p[0]}">${p[4]?'<figcaption><span>Resultado</span></figcaption>':'<figcaption><span>Antes</span><span>Depois</span></figcaption>'}</figure>`).join('')}</div></article>`).join('');
-const S={'Full Face Diamond':'Protocolo assinatura: o rosto todo planejado em uma só estratégia.','Botox Full Face':'Linhas de expressão suavizadas e olhar descansado, com naturalidade.','RINOLIPS + M':'Nariz, lábios e mento planejados juntos para um perfil equilibrado.','Lips Volyme':'Lábios com mais volume, desenhados e hidratados.','Lips Natural':'Lábios hidratados e contornados com sutileza.','Bioestimulador + toxina botulínica':'Firmeza e sustentação, com linhas de expressão suavizadas.','Mapeamento facial':'Análise completa do rosto antes de qualquer indicação.','Harmonização facial':'Equilíbrio entre os traços, valorizando a sua beleza natural.','Rinomodelação':'Contorno do nariz refinado sem cirurgia.','Skinbooster':'Hidratação profunda, com viço e luminosidade.'};
-const F=n=>S[n];
-document.getElementById('cat').innerHTML=P.map((p,i)=>`<div class="cc"><a class="ci" href="#p${i}"><img src="res/${p[3][0]}.jpg" loading="lazy" alt="Resultado de ${p[0]}">${p[2]?'<span class="fav">queridinho da Dra.</span>':''}</a><div class="cb"><h3>${p[0]}</h3><p>${F(p[0])}</p><a class="ib" href="${W(p[0])}" target="_blank" rel="noopener">Tenho interesse</a><a class="vr" href="#p${i}">Ver resultados</a></div></div>`).join('')+O.map(t=>`<div class="cc nt"><div class="cb"><h3>${t[0]}</h3><p>${F(t[0])}</p><a class="ib" href="${W(t[0])}" target="_blank" rel="noopener">Tenho interesse</a></div></div>`).join('');
 document.getElementById('tList').innerHTML=O.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p><a class="int2" href="${W(t[0])}" target="_blank" rel="noopener">Tenho interesse &#8594;</a></div>`).join('');
 P.forEach((p,i)=>{const k=document.getElementById('k'+i),c=document.getElementById('c'+i);
 const st=()=>{const f=k.firstElementChild;return f?f.getBoundingClientRect().width+18:260};
